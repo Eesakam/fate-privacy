@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="HangFate Privacy Policy: local game progress, advertising availability by app version, privacy choices, sharing, backups and contact details.">
+  <meta name="description" content="HangFate Privacy Policy: local game progress, optional local Daily Fate reminders, advertising by app version, privacy choices, sharing, backups and contact details.">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
   <title>HangFate Privacy Policy</title>
@@ -72,7 +72,7 @@
       <h1>HangFate Privacy Policy</h1>
       <p class="intro">A clear look at your game data, advertising availability, privacy choices and the services involved.</p>
       <div class="meta">
-        <span class="date">Effective date: <time datetime="2026-11-19">19 November 2026</time></span>
+        <span class="date">Effective date: <time datetime="2026-11-22">22 November 2026</time></span>
         <span>Developer: Eesa Kamaldien</span>
       </div>
     </div>
@@ -84,6 +84,7 @@
         <ul>
           <li><a href="#overview">Overview</a></li>
           <li><a href="#local-data">Game data</a></li>
+          <li><a href="#daily-reminders">Daily reminders</a></li>
           <li><a href="#sharing">Optional sharing</a></li>
           <li><a href="#services">Third-party services</a></li>
           <li><a href="#advertising">Ads &amp; privacy choices</a></li>
@@ -99,7 +100,7 @@
           <h2><span class="number">01</span> About HangFate</h2>
           <p>HangFate is an offline-first word puzzle game developed by <strong>Eesa Kamaldien</strong>. This policy explains how game data is used and the choices available to you.</p>
           <p>You do not need a player account. Your saved gameplay data is stored on your device. HangFate does not provide a developer-run account or cloud-sync service for your progress.</p>
-          <p>You can play the core game offline. The initial public release, version 1.0.0, does not show ads. Version 1.0.1 introduces advertising in the public app. Ad requests and privacy-message updates require a network connection; unavailable advertising does not prevent core gameplay. Other services include Android backups, sharing a result, visiting this website and contacting support.</p>
+          <p>You can play the core game offline. The initial public release, version 1.0.0, does not show ads. Version 1.0.1 introduced advertising; version 1.0.2 retains those advertising features and adds optional local Daily Fate reminders. Ad requests and privacy-message updates require a network connection; unavailable advertising does not prevent core gameplay. Other services include Android backups, sharing a result, visiting this website and contacting support.</p>
         </section>
         <section id="local-data">
           <h2><span class="number">02</span> Your game data</h2>
@@ -110,9 +111,16 @@
             <li><strong>Daily Fate:</strong> your latest saved challenge, guesses and result, plus wins and winning streaks.</li>
             <li><strong>Power-ups and rewarded ads:</strong> Lightning and All-Seeing Eye balances, earned or spent power-ups, and local transaction records used to prevent duplicate rewards and recover interrupted saves.</li>
             <li><strong>Achievements and Wardrobe:</strong> your rewards and the accessories you own and wear.</li>
-            <li><strong>Preferences:</strong> settings such as whether sound effects are enabled.</li>
+            <li><strong>Preferences:</strong> settings such as whether sound effects and Daily Fate reminders are enabled, your preferred local reminder time, and local records used to avoid handling the same reminder tap twice.</li>
           </ul>
           <p>These records let you continue playing, view statistics and personalise Fate. Puzzle history is not a complete lifetime record, and Daily Fate does not keep a full calendar of every past result.</p>
+          <h3 id="daily-reminders">Optional Daily Fate reminders (version 1.0.2)</h3>
+          <p>Daily Fate reminders are <strong>disabled by default</strong>. You can choose to enable them in <strong>Home → Settings → Daily Fate Reminders</strong>. When Android notification permission is needed, HangFate requests it only after you choose to enable reminders. Permission is not required to play. The default reminder time is <strong>18:00 in your device’s local time</strong>, and you can choose another time in Settings.</p>
+          <p>Your reminder preference and preferred time are saved locally. HangFate uses <strong>expo-notifications and Android’s notification services to schedule reminders on your device</strong>, in a rolling window of up to 14 individual reminders that is refreshed when you open or resume the app, where possible. Each reminder is associated with the Daily Fate UTC challenge date at its scheduled time.</p>
+          <p>This reminder feature does not use a developer-run backend or remote notification server, register remote push tokens, or send your reminder time or saved progress to the developer for reminder delivery. These are local reminders, not server-sent push messages. Advertising and other service-related data handling described elsewhere in this policy still applies.</p>
+          <p>You can switch reminders off at any time in HangFate Settings. The app then attempts to cancel its pending reminders and dismiss its displayed reminders. You can also deny or revoke notification permission in Android Settings. Your reminder choice is separate from advertising consent and privacy choices.</p>
+          <p><strong>Delivery times are approximate, and delivery is not guaranteed.</strong> Android settings, battery restrictions, force-stop behaviour and device clock or time-zone changes can delay or prevent reminders. Schedules are checked again when you open or resume the app. The scheduled window can run out if you do not reopen the app.</p>
+          <p>After a Daily Fate win or loss has been successfully saved, HangFate attempts to cancel pending reminders for that UTC challenge date and dismiss matching reminders already displayed. <strong>Completion cancellation is best effort.</strong> If the app is terminated before cancellation finishes, or Android has already delivered a reminder, a reminder may still appear after completion.</p>
         </section>
         <section id="sharing">
           <h2><span class="number">03</span> Sharing is your choice</h2>
@@ -121,18 +129,19 @@
         </section>
         <section id="services">
           <h2><span class="number">04</span> Third-party services</h2>
-          <p>HangFate uses Expo, React Native and related software for features such as local storage, fonts and sound. Game fonts, images and sounds are included with the app.</p>
-          <p>Advertising-enabled versions of HangFate, including public version 1.0.1, integrate <strong>Google AdMob</strong> (Google Mobile Ads SDK) and Google's <strong>User Messaging Platform (UMP)</strong> for applicable advertising privacy messages and choices. The previous ad-free public version 1.0.0 excludes these advertising components; they are included in version 1.0.1. See the next section for more information.</p>
+          <p>HangFate uses Expo, React Native and related software for features such as local storage, fonts, sound and local notifications. Game fonts, images and sounds are included with the app.</p>
+          <p>Advertising-enabled versions of HangFate, including versions 1.0.1 and 1.0.2, integrate <strong>Google AdMob</strong> (Google Mobile Ads SDK) and Google's <strong>User Messaging Platform (UMP)</strong> for applicable advertising privacy messages and choices. The previous ad-free public version 1.0.0 excludes these advertising components; they are included in versions 1.0.1 and 1.0.2. See the next section for more information.</p>
+          <p>The Android notification SDK includes Firebase Messaging and launcher-badge support libraries. HangFate’s local reminder feature does not register remote push tokens or use a Firebase project for reminder delivery.</p>
           <p>Storing game progress locally does not mean no technical information leaves your device. Android, Google and the other services described in this policy have their own privacy practices.</p>
         </section>
         <section id="advertising">
           <h2><span class="number">05</span> Advertising &amp; privacy choices</h2>
           <h3>Advertising differs by app version</h3>
           <p><strong>Version 1.0.0 (the previous ad-free public release):</strong> This version does not display advertisements. Its advertising features are disabled, and its Google Mobile Ads and UMP native integrations are excluded.</p>
-          <p><strong>Version 1.0.1 (advertising-enabled public release):</strong> This version includes Google AdMob and UMP. It can show a <strong>Home screen banner</strong>, <strong>Classic interstitials at natural breaks after eligible completed rounds</strong>, <strong>Daily Fate interstitials after a fresh daily completion</strong>, and <strong>voluntary rewarded Lightning advertisements on Home</strong>. Classic and Daily gameplay banners remain disabled. Fullscreen advertisements share a five-minute minimum cooldown, and automatic interstitials do not interrupt active puzzles. When an eligible rewarded advertisement is voluntarily watched and its reward event is confirmed, HangFate may grant a Lightning power-up under its inventory rules. Ads may not appear every time, and the core game remains playable offline.</p>
+          <p><strong>Versions 1.0.1 and 1.0.2 (advertising-enabled releases):</strong> These versions include Google AdMob and UMP. They can show a <strong>Home screen banner</strong>, <strong>Classic interstitials at natural breaks after eligible completed rounds</strong>, <strong>Daily Fate interstitials after a fresh daily completion</strong>, and <strong>voluntary rewarded Lightning advertisements on Home</strong>. Classic and Daily gameplay banners remain disabled. Fullscreen advertisements share a five-minute minimum cooldown, and automatic interstitials do not interrupt active puzzles. When an eligible rewarded advertisement is voluntarily watched and its reward event is confirmed, HangFate may grant a Lightning power-up under its inventory rules. Ads may not appear every time, and the core game remains playable offline.</p>
           <h3>Advertising data in enabled versions</h3>
-          <p>In advertising-enabled versions, Google's Mobile Ads SDK may automatically collect and share technical and usage data, including <strong>IP address</strong> (which may be used to estimate general location), <strong>app and advertisement interactions</strong> such as app launches, taps and video views, <strong>diagnostic and performance information</strong>, and <strong>device or advertising identifiers</strong> such as the Android advertising ID or app set ID, depending on the device and applicable settings.</p>
-          <p>Google and participating advertising providers may use this information for ad delivery and measurement, analytics, fraud prevention and other disclosed advertising purposes, subject to applicable privacy choices. Information transmitted by the Google Mobile Ads SDK is encrypted in transit. HangFate does not intentionally add your puzzle answers, guesses, achievements, saved progress or audio preferences to ad requests.</p>
+          <p>In advertising-enabled versions, Google's Mobile Ads SDK automatically collects and shares technical and usage data by default, including <strong>IP address</strong> (which may be used to estimate general location), <strong>app and advertisement interactions</strong> such as app launches, taps and video views, <strong>diagnostic and performance information</strong>, and <strong>device, advertising or account-related identifiers</strong> such as the Android advertising ID or app set ID, and identifiers associated with a device’s signed-in accounts where applicable, depending on the device and applicable settings.</p>
+          <p>Google and participating advertising providers may use this information for ad delivery and measurement, analytics, fraud prevention and other disclosed advertising purposes, subject to applicable privacy choices. Information transmitted by the Google Mobile Ads SDK is encrypted in transit. HangFate does not intentionally add your puzzle answers, guesses, achievements, saved progress, audio preferences or reminder preferences to ad requests.</p>
           <h3>Consent and privacy choices</h3>
           <p>In advertising-enabled versions, HangFate uses Google's User Messaging Platform to check whether advertising privacy messages or choices are required, including applicable European consent and US-state privacy messages. UMP processes the information needed to retrieve and apply these messages and stores privacy-choice signals on the device. Depending on your region and applicable settings, you may see a consent or privacy message. When required, use <strong>Home → Settings → Ad privacy choices</strong> to review or update the available choices. This entry is not displayed in the previous ad-free public version 1.0.0.</p>
           <p>Refusing personalised advertising does not necessarily mean all advertising stops or that no information is processed; this depends on the available choices and applicable requirements. If an advertising permission check cannot be completed, ads may be unavailable while the game remains playable.</p>
